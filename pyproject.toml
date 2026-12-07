@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lab_03_media-catalog"
+version = "0.1.0"
+description = "Медиатека с интерактивным меню и хранением записей в JSON."
+requires-python = ">=3.12"
+dependencies = [
+    "pytest>=9.1.1",
+]
+
+[project.scripts]
+media-catalog = "media_catalog.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["media_catalog", "media_catalog.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --tb=short --strict-markers"
+markers = [
+    "slow: marks tests as slow",
+    "integration: marks tests as integration tests",
+]
