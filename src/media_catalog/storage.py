@@ -21,12 +21,12 @@ def load(path: str) -> Catalog:
     try:
         with open(path, "r", encoding="utf-8") as file:
             document = load_json(file)
-    except(JSONDecodeError, UnicodeDecodeError) as error:
-            raise CorruptFileError("Некорректный JSON") from error
-    
+    except (JSONDecodeError, UnicodeDecodeError) as error:
+        raise CorruptFileError("Некорректный JSON") from error
+
     if not isinstance(document, dict):
         raise CorruptFileError("В корне JSON должен быть объект")
-    
+
     version = document.get("format_version")
 
     if type(version) is not int:
@@ -40,7 +40,7 @@ def load(path: str) -> Catalog:
         raise CorruptFileError("Поле items должно быть списком")
 
     loaded_catalog = Catalog()
-    for number,item in enumerate(rows, start=1):
+    for number, item in enumerate(rows, start=1):
         if not isinstance(item, dict):
             raise CorruptFileError(f"Запись {number} должна быть объектом JSON")
 
@@ -49,9 +49,3 @@ def load(path: str) -> Catalog:
         except (TypeError, InvalidItemError, DuplicateIdError) as error:
             raise CorruptFileError(f"Ошибка в записи {number}: {error}") from error
     return loaded_catalog
-
-
-
-if __name__ == "__main__":
-    print(list(load("1.json")))
-    

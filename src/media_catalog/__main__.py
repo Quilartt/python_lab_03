@@ -26,7 +26,7 @@ def main() -> None:
             "\n1 - показать все записи\n"
             "2 - добавить запись\n"
             "3 - сохранить каталог в JSON\n"
-            "4 - загрузить каталог из JSON\n"
+            "4 - заменить каталог записями из JSON\n"
             "5 - найти запись по ID\n"
             "6 - найти записи по названию\n"
             "7 - найти записи по категории\n"
@@ -36,7 +36,7 @@ def main() -> None:
         choice = input("Выберите действие: ").strip()
 
         if choice == "0":
-            return 
+            return
 
         elif choice == "1":
             for item in catalog:
@@ -52,7 +52,7 @@ def main() -> None:
 
         elif choice == "3":
             path = input("Введите локальный путь сохранения файла: ").strip()
-            try: 
+            try:
                 save(catalog, path)
             except OSError as error:
                 print(error)
@@ -90,7 +90,7 @@ def main() -> None:
                 print(f"Запись {item_id} удалена.")
 
         else:
-            print("Введенный вариант не доступен, выберите из (0-8)")
-             
+            print("Введите номер пункта от 0 до 8")
+
 if __name__ == "__main__":
     main()
